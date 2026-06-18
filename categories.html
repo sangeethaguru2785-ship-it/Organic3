@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - Stackly Organic Grocery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="categories.html" class="active">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-mobile-item"><a href="login.html">Login</a></li>
+        <li class="nav-mobile-item"><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="register.html" class="nav-auth-btn nav-auth-btn-reg">Register</a>
+        <a href="#" class="icon-link" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero categories-hero">
+    <div class="container">
+      <h1>All Categories</h1>
+      <p>Find exactly what you're looking for</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="category-grid-full">
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg fruits-bg">
+            <img src="images/bananas.webp" alt="Fresh organic fruits">
+            <span class="icon-overlay"><i class="fas fa-apple-alt"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-apple-alt"></i></div>
+            <h3>Fruits</h3>
+            <p>Apples, oranges, bananas, berries, and more — all freshly picked and organically grown.</p>
+            <ul class="category-items">
+              <li>Organic Red Apples</li>
+              <li>Fresh Oranges</li>
+              <li>Mixed Berries</li>
+              <li>Bananas</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Fruits</a>
+          </div>
+        </div>
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg veggies-bg">
+            <img src="images/carrots.webp" alt="Farm-fresh vegetables">
+            <span class="icon-overlay"><i class="fas fa-carrot"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-carrot"></i></div>
+            <h3>Vegetables</h3>
+            <p>Farm-fresh leafy greens, root vegetables, and seasonal produce delivered weekly.</p>
+            <ul class="category-items">
+              <li>Organic Carrots</li>
+              <li>Fresh Spinach</li>
+              <li>Broccoli</li>
+              <li>Tomatoes</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Vegetables</a>
+          </div>
+        </div>
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg grains-bg">
+            <img src="images/oats.webp" alt="Whole organic grains">
+            <span class="icon-overlay"><i class="fas fa-wheat-awn"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-wheat-awn"></i></div>
+            <h3>Grains &amp; Cereals</h3>
+            <p>Whole grains, flours, oats, and cereals sourced from organic farms.</p>
+            <ul class="category-items">
+              <li>Whole Wheat Flour</li>
+              <li>Rolled Oats</li>
+              <li>Brown Rice</li>
+              <li>Quinoa</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Grains</a>
+          </div>
+        </div>
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg herbs-bg">
+            <img src="images/spinach.webp" alt="Organic herbs and spices">
+            <span class="icon-overlay"><i class="fas fa-seedling"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-seedling"></i></div>
+            <h3>Herbs &amp; Spices</h3>
+            <p>Organic herbs, spices, and seasonings to elevate every meal.</p>
+            <ul class="category-items">
+              <li>Fresh Basil</li>
+              <li>Organic Turmeric</li>
+              <li>Cinnamon Sticks</li>
+              <li>Mint Leaves</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Herbs</a>
+          </div>
+        </div>
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg honey-bg">
+            <img src="images/honey.webp" alt="Pure organic honey">
+            <span class="icon-overlay"><i class="fas fa-jar"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-jar"></i></div>
+            <h3>Honey &amp; Preserves</h3>
+            <p>Pure, raw honey and artisanal preserves made without additives.</p>
+            <ul class="category-items">
+              <li>Pure Organic Honey</li>
+              <li>Wildflower Honey</li>
+              <li>Strawberry Jam</li>
+              <li>Almond Butter</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Honey</a>
+          </div>
+        </div>
+        <div class="category-card-large" tabindex="0">
+          <div class="category-card-bg dairy-bg">
+            <img src="images/dairy.webp" alt="Organic dairy products">
+            <span class="icon-overlay"><i class="fas fa-cow"></i></span>
+          </div>
+          <div class="category-card-body">
+            <div class="category-icon"><i class="fas fa-cow"></i></div>
+            <h3>Dairy &amp; Eggs</h3>
+            <p>Organic dairy products from grass-fed cows and free-range eggs.</p>
+            <ul class="category-items">
+              <li>Organic Whole Milk</li>
+              <li>Free-Range Eggs</li>
+              <li>Greek Yogurt</li>
+              <li>Cheddar Cheese</li>
+            </ul>
+            <a href="shop.html" class="btn btn-primary">Shop Dairy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="images/logo.webp" alt="Stackly" class="footer-logo">
+          <p>Your trusted source for fresh, organic groceries delivered right to your doorstep.</p>
+          <div class="social-links">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Our Products</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="categories.html">Fruits</a></li>
+            <li><a href="categories.html">Vegetables</a></li>
+            <li><a href="categories.html">Grains</a></li>
+            <li><a href="categories.html">Dairy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Green Street, Organic City</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

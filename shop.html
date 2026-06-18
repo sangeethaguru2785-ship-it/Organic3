@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Stackly Organic Grocery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-mobile-item"><a href="login.html">Login</a></li>
+        <li class="nav-mobile-item"><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="register.html" class="nav-auth-btn nav-auth-btn-reg">Register</a>
+        <a href="#" class="icon-link" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero shop-hero">
+    <div class="container">
+      <h1>Our Products</h1>
+      <p>Fresh organic goodness, every single day</p>
+    </div>
+  </section>
+
+  <section class="section shop-section">
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="filter-sidebar" id="filterSidebar">
+          <button class="filter-close" onclick="toggleFilter()" aria-label="Close filters"><i class="fas fa-times"></i></button>
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label class="filter-option"><input type="checkbox" checked> All</label>
+            <label class="filter-option"><input type="checkbox"> Fruits</label>
+            <label class="filter-option"><input type="checkbox"> Vegetables</label>
+            <label class="filter-option"><input type="checkbox"> Grains</label>
+            <label class="filter-option"><input type="checkbox"> Herbs</label>
+            <label class="filter-option"><input type="checkbox"> Dairy</label>
+            <label class="filter-option"><input type="checkbox"> Honey</label>
+          </div>
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <label class="filter-option"><input type="radio" name="price" checked> All</label>
+            <label class="filter-option"><input type="radio" name="price"> Under $5</label>
+            <label class="filter-option"><input type="radio" name="price"> $5 - $10</label>
+            <label class="filter-option"><input type="radio" name="price"> $10 - $20</label>
+            <label class="filter-option"><input type="radio" name="price"> Over $20</label>
+          </div>
+          <div class="filter-group">
+            <h4>Rating</h4>
+            <label class="filter-option"><input type="checkbox"> 5 Stars</label>
+            <label class="filter-option"><input type="checkbox"> 4 Stars &amp; Up</label>
+            <label class="filter-option"><input type="checkbox"> 3 Stars &amp; Up</label>
+          </div>
+          <button class="btn btn-primary filter-apply">Apply Filters</button>
+        </aside>
+
+        <div class="shop-content">
+          <div class="shop-toolbar">
+            <button class="btn btn-outline filter-toggle" onclick="toggleFilter()"><i class="fas fa-filter"></i> Filters</button>
+            <div class="shop-search">
+              <i class="fas fa-search"></i>
+              <input type="text" id="shopSearch" placeholder="Search products..." oninput="filterProducts(this.value)">
+            </div>
+            <p class="result-count">Showing 1–12 of 48 results</p>
+            <div class="sort-group">
+              <label for="sort">Sort by:</label>
+              <select id="sort">
+                <option>Popularity</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid shop-grid"></div>
+
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="images/logo.webp" alt="Stackly" class="footer-logo">
+          <p>Your trusted source for fresh, organic groceries delivered right to your doorstep.</p>
+          <div class="social-links">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Our Products</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="categories.html">Fruits</a></li>
+            <li><a href="categories.html">Vegetables</a></li>
+            <li><a href="categories.html">Grains</a></li>
+            <li><a href="categories.html">Dairy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Green Street, Organic City</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

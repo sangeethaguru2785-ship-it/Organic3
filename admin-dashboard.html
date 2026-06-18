@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Stackly</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="admin-dashboard.html" class="nav-auth-btn nav-auth-btn-dash"><i class="fas fa-shield-alt"></i> Admin</a>
+        <a href="index.html" class="nav-auth-btn nav-auth-btn-logout" onclick="return confirm('Logout?')">Logout</a>
+        <a href="#" class="icon-link" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-wrapper">
+    <aside class="dash-sidebar dash-sidebar-admin">
+      <div class="dash-user">
+        <div class="dash-avatar admin-avatar"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h4 id="dashUserName">Admin</h4>
+          <span id="dashUserEmail">admin@stackly.com</span>
+        </div>
+      </div>
+      <nav class="dash-nav">
+        <a href="#" class="dash-link active" data-tab="overview"><i class="fas fa-th-large"></i> Overview</a>
+        <a href="#" class="dash-link" data-tab="products"><i class="fas fa-box"></i> Products</a>
+        <a href="#" class="dash-link" data-tab="orders"><i class="fas fa-shopping-bag"></i> Orders</a>
+        <a href="#" class="dash-link" data-tab="customers"><i class="fas fa-users"></i> Customers</a>
+        <a href="#" class="dash-link" data-tab="categories"><i class="fas fa-tags"></i> Categories</a>
+        <a href="#" class="dash-link" data-tab="reports"><i class="fas fa-chart-bar"></i> Reports</a>
+        <a href="#" class="dash-link" data-tab="settings"><i class="fas fa-cog"></i> Settings</a>
+        <a href="index.html" class="dash-link"><i class="fas fa-home"></i> Go to Home</a>
+        <a href="index.html" class="dash-link dash-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- ===== OVERVIEW ===== -->
+      <div class="dash-tab active" id="tab-overview">
+        <div class="dash-header">
+          <h2>Admin Dashboard</h2>
+          <p>Monitor your store performance and manage operations.</p>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+            <div>
+              <span class="dash-stat-num">$12,480</span>
+              <span class="dash-stat-label">Total Revenue</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon blue"><i class="fas fa-shopping-bag"></i></div>
+            <div>
+              <span class="dash-stat-num">342</span>
+              <span class="dash-stat-label">Total Orders</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon purple"><i class="fas fa-users"></i></div>
+            <div>
+              <span class="dash-stat-num">1,280</span>
+              <span class="dash-stat-label">Customers</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon orange"><i class="fas fa-box"></i></div>
+            <div>
+              <span class="dash-stat-num">156</span>
+              <span class="dash-stat-label">Products</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-grid-2col">
+          <div class="dash-section">
+            <div class="dash-section-header">
+              <h3>Recent Orders</h3>
+              <a href="#" class="dash-view-all" onclick="switchDashTab('orders'); return false;">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>#GB-2841</td><td>Sarah Johnson</td><td>$24.97</td><td><span class="dash-status delivered">Delivered</span></td></tr>
+                  <tr><td>#GB-2840</td><td>Michael Chen</td><td>$52.30</td><td><span class="dash-status processing">Processing</span></td></tr>
+                  <tr><td>#GB-2839</td><td>Emily R.</td><td>$42.50</td><td><span class="dash-status shipped">Shipped</span></td></tr>
+                  <tr><td>#GB-2838</td><td>David Kim</td><td>$18.99</td><td><span class="dash-status cancelled">Cancelled</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dash-section">
+            <div class="dash-section-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="dash-actions">
+              <button class="dash-action-btn" onclick="switchDashTab('products')"><i class="fas fa-plus"></i> Add Product</button>
+              <button class="dash-action-btn" onclick="switchDashTab('orders')"><i class="fas fa-truck"></i> Update Order</button>
+              <button class="dash-action-btn" onclick="switchDashTab('categories')"><i class="fas fa-tags"></i> Manage Categories</button>
+              <button class="dash-action-btn"><i class="fas fa-percent"></i> Create Coupon</button>
+            </div>
+          </div>
+        </div>
+        <div class="dash-section">
+          <div class="dash-section-header">
+            <h3>Top Selling Products</h3>
+          </div>
+          <div class="dash-products">
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Organic Apples</h4>
+              <p>142 sold &middot; $4.99</p>
+            </div>
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Organic Carrots</h4>
+              <p>98 sold &middot; $2.99</p>
+            </div>
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Pure Honey</h4>
+              <p>87 sold &middot; $8.99</p>
+            </div>
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Organic Spinach</h4>
+              <p>76 sold &middot; $3.49</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PRODUCTS ===== -->
+      <div class="dash-tab" id="tab-products">
+        <div class="dash-header">
+          <h2>Products</h2>
+          <p>Manage your product catalog.</p>
+        </div>
+        <div class="dash-toolbar">
+          <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Product</button>
+          <input type="text" class="dash-search" placeholder="Search products...">
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Sold</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Organic Red Apples</td><td>Fruits</td><td>$4.99</td><td>240</td><td>142</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Organic Carrots</td><td>Vegetables</td><td>$2.99</td><td>180</td><td>98</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Pure Organic Honey</td><td>Honey</td><td>$8.99</td><td>65</td><td>87</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Organic Spinach</td><td>Vegetables</td><td>$3.49</td><td>120</td><td>76</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Whole Wheat Flour</td><td>Grains</td><td>$6.49</td><td>90</td><td>45</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Organic Milk</td><td>Dairy</td><td>$4.49</td><td>200</td><td>178</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== ORDERS ===== -->
+      <div class="dash-tab" id="tab-orders">
+        <div class="dash-header">
+          <h2>All Orders</h2>
+          <p>View and manage customer orders.</p>
+        </div>
+        <div class="dash-toolbar">
+          <select class="dash-select">
+            <option>All Statuses</option>
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+          <input type="text" class="dash-search" placeholder="Search by order # or customer...">
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#GB-2841</td><td>Sarah Johnson</td><td>Jun 14</td><td>3</td><td>$24.97</td><td><span class="dash-status delivered">Delivered</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>#GB-2840</td><td>Michael Chen</td><td>Jun 13</td><td>5</td><td>$52.30</td><td><span class="dash-status processing">Processing</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>#GB-2839</td><td>Emily R.</td><td>Jun 12</td><td>4</td><td>$42.50</td><td><span class="dash-status shipped">Shipped</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>#GB-2838</td><td>David Kim</td><td>Jun 11</td><td>2</td><td>$18.99</td><td><span class="dash-status cancelled">Cancelled</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>#GB-2837</td><td>Lisa Wang</td><td>Jun 10</td><td>6</td><td>$67.45</td><td><span class="dash-status delivered">Delivered</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>#GB-2836</td><td>James Brown</td><td>Jun 9</td><td>3</td><td>$21.47</td><td><span class="dash-status processing">Processing</span></td><td><a href="#" class="dash-table-link">View</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CUSTOMERS ===== -->
+      <div class="dash-tab" id="tab-customers">
+        <div class="dash-header">
+          <h2>Customers</h2>
+          <p>View your registered customers.</p>
+        </div>
+        <div class="dash-toolbar">
+          <input type="text" class="dash-search" placeholder="Search customers...">
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Joined</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sarah Johnson</td><td>sarah.j@email.com</td><td>6</td><td>$182.35</td><td>Jan 2025</td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>Michael Chen</td><td>m.chen@email.com</td><td>4</td><td>$134.20</td><td>Mar 2025</td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>Emily Rodriguez</td><td>emily.r@email.com</td><td>8</td><td>$267.80</td><td>Feb 2025</td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>David Kim</td><td>david.k@email.com</td><td>3</td><td>$89.50</td><td>Apr 2025</td><td><a href="#" class="dash-table-link">View</a></td></tr>
+              <tr><td>Lisa Wang</td><td>lisa.w@email.com</td><td>5</td><td>$201.30</td><td>Dec 2024</td><td><a href="#" class="dash-table-link">View</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CATEGORIES ===== -->
+      <div class="dash-tab" id="tab-categories">
+        <div class="dash-header">
+          <h2>Categories</h2>
+          <p>Organize your products by category.</p>
+        </div>
+        <button class="btn btn-primary" style="margin-bottom:20px;"><i class="fas fa-plus"></i> Add Category</button>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Products</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Fruits</td><td>24</td><td>Jan 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Vegetables</td><td>32</td><td>Jan 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Grains &amp; Cereals</td><td>18</td><td>Feb 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Herbs &amp; Spices</td><td>22</td><td>Feb 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Honey &amp; Preserves</td><td>15</td><td>Mar 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+              <tr><td>Dairy &amp; Eggs</td><td>20</td><td>Mar 2025</td><td><a href="#" class="dash-table-link">Edit</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS ===== -->
+      <div class="dash-tab" id="tab-reports">
+        <div class="dash-header">
+          <h2>Reports</h2>
+          <p>Sales and performance analytics.</p>
+        </div>
+        <div class="dash-stats" style="margin-bottom:24px;">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon green"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <span class="dash-stat-num">+24%</span>
+              <span class="dash-stat-label">This Month vs Last</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon blue"><i class="fas fa-shopping-cart"></i></div>
+            <div>
+              <span class="dash-stat-num">47</span>
+              <span class="dash-stat-label">Orders This Week</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon purple"><i class="fas fa-users"></i></div>
+            <div>
+              <span class="dash-stat-num">38</span>
+              <span class="dash-stat-label">New Customers</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-grid-2col">
+          <div class="dash-section">
+            <h3>Monthly Revenue</h3>
+            <div class="dash-chart-placeholder">
+              <div class="chart-bar" style="height:40%"></div>
+              <div class="chart-bar" style="height:65%"></div>
+              <div class="chart-bar" style="height:50%"></div>
+              <div class="chart-bar" style="height:80%"></div>
+              <div class="chart-bar" style="height:60%"></div>
+              <div class="chart-bar" style="height:90%"></div>
+              <div class="chart-bar" style="height:75%"></div>
+            </div>
+          </div>
+          <div class="dash-section">
+            <h3>Top Categories</h3>
+            <div class="dash-category-stats">
+              <div class="cat-stat"><span>Fruits</span><div class="cat-bar"><div style="width:90%"></div></div><span>90%</span></div>
+              <div class="cat-stat"><span>Vegetables</span><div class="cat-bar"><div style="width:75%"></div></div><span>75%</span></div>
+              <div class="cat-stat"><span>Dairy</span><div class="cat-bar"><div style="width:60%"></div></div><span>60%</span></div>
+              <div class="cat-stat"><span>Grains</span><div class="cat-bar"><div style="width:45%"></div></div><span>45%</span></div>
+              <div class="cat-stat"><span>Honey</span><div class="cat-bar"><div style="width:30%"></div></div><span>30%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="dash-tab" id="tab-settings">
+        <div class="dash-header">
+          <h2>Admin Settings</h2>
+          <p>Configure your store preferences.</p>
+        </div>
+        <div class="dash-settings-form">
+          <h3 style="margin-bottom:16px;color:var(--primary-dark);">Store Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Store Name</label>
+              <input type="text" value="Stackly">
+            </div>
+            <div class="form-group">
+              <label>Support Email</label>
+              <input type="email" value="support@stackly.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Default Currency</label>
+            <select class="dash-select" style="width:100%;padding:12px 16px;">
+              <option>USD ($)</option>
+              <option>EUR (€)</option>
+              <option>GBP (£)</option>
+            </select>
+          </div>
+          <h3 style="margin:24px 0 16px;color:var(--primary-dark);">Shipping</h3>
+          <div class="form-group">
+            <label>Free Shipping Threshold</label>
+            <input type="text" value="$25.00">
+          </div>
+          <div class="form-group">
+            <label>Standard Shipping Rate</label>
+            <input type="text" value="$5.99">
+          </div>
+          <button class="btn btn-primary">Save Settings</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const userData = JSON.parse(sessionStorage.getItem('stackly_user'));
+    if (userData) {
+      document.getElementById('dashUserName').textContent = userData.name;
+      document.getElementById('dashUserEmail').textContent = userData.email;
+    }
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>

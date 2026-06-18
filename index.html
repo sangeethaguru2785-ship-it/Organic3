@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly - Organic Grocery Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-mobile-item"><a href="login.html">Login</a></li>
+        <li class="nav-mobile-item"><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="register.html" class="nav-auth-btn nav-auth-btn-reg">Register</a>
+        <a href="#" class="icon-link" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Fresh Organic Groceries Delivered to Your Door</h1>
+      <p class="hero-subtitle">100% organic, farm-fresh produce straight from local farmers to your table.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+        <a href="about.html" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-decorations">
+      <div class="floating-icon leaf1"><i class="fas fa-leaf"></i></div>
+      <div class="floating-icon apple1"><i class="fas fa-apple-alt"></i></div>
+      <div class="floating-icon carrot1"><i class="fas fa-carrot"></i></div>
+    </div>
+  </section>
+
+  <section class="section categories" id="categories">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Explore our wide range of organic products</p>
+      <div class="category-grid">
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/fruits.webp" alt="Fresh organic fruits" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-apple-alt"></i></div>
+            <h3>Fruits</h3>
+            <p>Fresh organic fruits</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/vegetables.webp" alt="Farm-fresh vegetables" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-carrot"></i></div>
+            <h3>Vegetables</h3>
+            <p>Farm-fresh vegetables</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/bread.webp" alt="Whole organic grains" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-wheat-awn"></i></div>
+            <h3>Grains</h3>
+            <p>Whole grains &amp; cereals</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/spinach.webp" alt="Organic herbs and spices" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-seedling"></i></div>
+            <h3>Herbs</h3>
+            <p>Organic herbs &amp; spices</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/honey.webp" alt="Pure organic honey" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-jar"></i></div>
+            <h3>Honey &amp; Jars</h3>
+            <p>Pure organic honey</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="category-card scroll-reveal" tabindex="0">
+          <div class="category-card-image">
+            <img src="images/dairy.webp" alt="Organic dairy products" loading="lazy">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon"><i class="fas fa-cow"></i></div>
+            <h3>Dairy</h3>
+            <p>Organic dairy products</p>
+            <a href="categories.html" class="category-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section products" id="products">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Handpicked organic essentials for your healthy lifestyle</p>
+        </div>
+        <a href="shop.html" class="btn btn-outline view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card scroll-reveal" tabindex="0">
+          <div class="product-badge">Best Seller</div>
+          <div class="product-img"><img src="images/apples.webp" alt="Organic Red Apples" loading="lazy"></div>
+          <div class="product-info">
+            <h3>Organic Red Apples</h3>
+            <p class="product-weight">1 kg</p>
+            <p class="product-price">$4.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card scroll-reveal" tabindex="0">
+          <div class="product-badge">Fresh</div>
+          <div class="product-img"><img src="images/carrots.webp" alt="Organic Carrots" loading="lazy"></div>
+          <div class="product-info">
+            <h3>Organic Carrots</h3>
+            <p class="product-weight">500 g</p>
+            <p class="product-price">$2.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card scroll-reveal" tabindex="0">
+          <div class="product-badge">Organic</div>
+          <div class="product-img"><img src="images/spinach.webp" alt="Organic Spinach" loading="lazy"></div>
+          <div class="product-info">
+            <h3>Organic Spinach</h3>
+            <p class="product-weight">250 g</p>
+            <p class="product-price">$3.49</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card scroll-reveal" tabindex="0">
+          <div class="product-badge">Sale</div>
+          <div class="product-img"><img src="images/honey.webp" alt="Pure Organic Honey" loading="lazy"></div>
+          <div class="product-info">
+            <h3>Pure Organic Honey</h3>
+            <p class="product-weight">500 ml</p>
+            <p class="product-price">$8.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose Stackly</h2>
+      <p class="section-subtitle">We make organic living easy, affordable, and trustworthy</p>
+      <div class="features-grid">
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+          <h3>100% Organic</h3>
+          <p>Every product is certified organic and grown without harmful pesticides or synthetic fertilizers.</p>
+        </div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon"><i class="fas fa-truck"></i></div>
+          <h3>Free Delivery</h3>
+          <p>Enjoy free delivery on orders over $50. We bring farm-fresh goodness straight to your doorstep.</p>
+        </div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Farm to Table</h3>
+          <p>We partner directly with local farmers to ensure the freshest produce with minimal carbon footprint.</p>
+        </div>
+        <div class="feature-card scroll-reveal">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Satisfaction Guaranteed</h3>
+          <p>Not happy with your order? We offer a 100% money-back guarantee on all our products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Join thousands of happy families eating organic</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card scroll-reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Stackly has completely changed the way my family eats. The produce is always fresh, and the delivery is always on time. Highly recommend!"</p>
+          <div class="testimonial-user">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <h4>Sarah Johnson</h4>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card scroll-reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"I love knowing exactly where my food comes from. Stackly's farm-to-table approach gives me peace of mind and the quality is unmatched."</p>
+          <div class="testimonial-user">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <h4>Michael Chen</h4>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card scroll-reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p>"The variety of organic products is amazing. From fresh herbs to dairy, everything is top quality. The subscription feature is a game-changer!"</p>
+          <div class="testimonial-user">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <h4>Emily Rodriguez</h4>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="contact">
+    <div class="container">
+      <div class="newsletter-content">
+        <h2>Stay Fresh &amp; Updated</h2>
+        <p>Subscribe to get special offers, new arrivals, and organic tips straight to your inbox.</p>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="images/logo.webp" alt="Stackly" class="footer-logo">
+          <p>Your trusted source for fresh, organic groceries delivered right to your doorstep.</p>
+          <div class="social-links">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Our Products</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="categories.html">Fruits</a></li>
+            <li><a href="categories.html">Vegetables</a></li>
+            <li><a href="categories.html">Grains</a></li>
+            <li><a href="categories.html">Dairy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Green Street, Organic City</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

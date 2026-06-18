@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Stackly</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="customer-dashboard.html" class="nav-auth-btn nav-auth-btn-dash"><i class="fas fa-user"></i> Dashboard</a>
+        <a href="index.html" class="nav-auth-btn nav-auth-btn-logout" onclick="return confirm('Logout?')">Logout</a>
+        <a href="#" class="icon-link" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-wrapper">
+    <aside class="dash-sidebar">
+      <div class="dash-user">
+        <div class="dash-avatar"><i class="fas fa-user"></i></div>
+        <div>
+          <h4 id="dashUserName">Sarah Johnson</h4>
+          <span id="dashUserEmail">sarah.j@email.com</span>
+        </div>
+      </div>
+      <nav class="dash-nav">
+        <a href="#" class="dash-link active" data-tab="overview"><i class="fas fa-th-large"></i> Overview</a>
+        <a href="#" class="dash-link" data-tab="orders"><i class="fas fa-shopping-bag"></i> My Orders</a>
+        <a href="#" class="dash-link" data-tab="wishlist"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="#" class="dash-link" data-tab="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+        <a href="#" class="dash-link" data-tab="payments"><i class="fas fa-credit-card"></i> Payment Methods</a>
+        <a href="#" class="dash-link" data-tab="settings"><i class="fas fa-cog"></i> Settings</a>
+        <a href="index.html" class="dash-link"><i class="fas fa-home"></i> Go to Home</a>
+        <a href="index.html" class="dash-link dash-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- ===== OVERVIEW ===== -->
+      <div class="dash-tab active" id="tab-overview">
+        <div class="dash-header">
+          <h2 id="welcomeMsg">Welcome back, Sarah!</h2>
+          <p>Here's what's happening with your orders today.</p>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon green"><i class="fas fa-shopping-bag"></i></div>
+            <div>
+              <span class="dash-stat-num">6</span>
+              <span class="dash-stat-label">Total Orders</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon orange"><i class="fas fa-truck"></i></div>
+            <div>
+              <span class="dash-stat-num">2</span>
+              <span class="dash-stat-label">In Transit</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon blue"><i class="fas fa-heart"></i></div>
+            <div>
+              <span class="dash-stat-num">8</span>
+              <span class="dash-stat-label">Wishlist Items</span>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon purple"><i class="fas fa-tag"></i></div>
+            <div>
+              <span class="dash-stat-num">3</span>
+              <span class="dash-stat-label">Active Coupons</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-section">
+          <div class="dash-section-header">
+            <h3>Recent Orders</h3>
+            <a href="#" class="dash-view-all" onclick="switchDashTab('orders'); return false;">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>#GB-2841</td><td>Jun 14, 2026</td><td>3 items</td><td>$24.97</td><td><span class="dash-status delivered">Delivered</span></td></tr>
+                <tr><td>#GB-2839</td><td>Jun 12, 2026</td><td>5 items</td><td>$42.50</td><td><span class="dash-status shipped">Shipped</span></td></tr>
+                <tr><td>#GB-2822</td><td>Jun 8, 2026</td><td>2 items</td><td>$15.98</td><td><span class="dash-status processing">Processing</span></td></tr>
+                <tr><td>#GB-2810</td><td>Jun 3, 2026</td><td>4 items</td><td>$36.45</td><td><span class="dash-status delivered">Delivered</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-section">
+          <h3>Recommended For You</h3>
+          <div class="dash-products">
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Organic Apples</h4>
+              <p>$4.99</p>
+              <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Pure Honey</h4>
+              <p>$8.99</p>
+              <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="dash-product-card">
+              <div class="dash-product-img"></div>
+              <h4>Green Tea</h4>
+              <p>$9.99</p>
+              <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MY ORDERS ===== -->
+      <div class="dash-tab" id="tab-orders">
+        <div class="dash-header">
+          <h2>My Orders</h2>
+          <p>Track and manage all your orders.</p>
+        </div>
+        <div class="dash-section">
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#GB-2841</td><td>Jun 14, 2026</td><td>3 items</td><td>$24.97</td>
+                  <td><span class="dash-status delivered">Delivered</span></td>
+                  <td><a href="#" class="dash-table-link">View</a></td>
+                </tr>
+                <tr>
+                  <td>#GB-2839</td><td>Jun 12, 2026</td><td>5 items</td><td>$42.50</td>
+                  <td><span class="dash-status shipped">Shipped</span></td>
+                  <td><a href="#" class="dash-table-link">Track</a></td>
+                </tr>
+                <tr>
+                  <td>#GB-2822</td><td>Jun 8, 2026</td><td>2 items</td><td>$15.98</td>
+                  <td><span class="dash-status processing">Processing</span></td>
+                  <td><a href="#" class="dash-table-link">Cancel</a></td>
+                </tr>
+                <tr>
+                  <td>#GB-2810</td><td>Jun 3, 2026</td><td>4 items</td><td>$36.45</td>
+                  <td><span class="dash-status delivered">Delivered</span></td>
+                  <td><a href="#" class="dash-table-link">Reorder</a></td>
+                </tr>
+                <tr>
+                  <td>#GB-2805</td><td>May 28, 2026</td><td>1 item</td><td>$8.99</td>
+                  <td><span class="dash-status delivered">Delivered</span></td>
+                  <td><a href="#" class="dash-table-link">Reorder</a></td>
+                </tr>
+                <tr>
+                  <td>#GB-2798</td><td>May 22, 2026</td><td>6 items</td><td>$53.45</td>
+                  <td><span class="dash-status delivered">Delivered</span></td>
+                  <td><a href="#" class="dash-table-link">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WISHLIST ===== -->
+      <div class="dash-tab" id="tab-wishlist">
+        <div class="dash-header">
+          <h2>My Wishlist</h2>
+          <p>Products you've saved for later.</p>
+        </div>
+        <div class="dash-products">
+          <div class="dash-product-card">
+            <div class="dash-product-img"></div>
+            <h4>Organic Red Apples</h4>
+            <p>$4.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            <button class="btn btn-outline wishlist-remove" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="dash-product-card">
+            <div class="dash-product-img"></div>
+            <h4>Pure Organic Honey</h4>
+            <p>$8.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            <button class="btn btn-outline wishlist-remove" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="dash-product-card">
+            <div class="dash-product-img"></div>
+            <h4>Organic Milk 1L</h4>
+            <p>$4.49</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            <button class="btn btn-outline wishlist-remove" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="dash-product-card">
+            <div class="dash-product-img"></div>
+            <h4>Organic Almonds</h4>
+            <p>$12.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            <button class="btn btn-outline wishlist-remove" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="dash-product-card">
+            <div class="dash-product-img"></div>
+            <h4>Organic Avocados</h4>
+            <p>$4.99</p>
+            <button class="btn btn-add" onclick="addToCart(this)">Add to Cart</button>
+            <button class="btn btn-outline wishlist-remove" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADDRESSES ===== -->
+      <div class="dash-tab" id="tab-addresses">
+        <div class="dash-header">
+          <h2>My Addresses</h2>
+          <p>Manage your delivery addresses.</p>
+        </div>
+        <div class="dash-addresses">
+          <div class="dash-address-card">
+            <div class="dash-address-badge">Default</div>
+            <h4>Home</h4>
+            <p>123 Green Street, Apt 4B<br>Organic City, NY 10001</p>
+            <div class="dash-address-actions">
+              <button class="btn btn-outline" style="padding:6px 16px;font-size:0.8rem;">Edit</button>
+              <button class="btn btn-outline" style="padding:6px 16px;font-size:0.8rem;border-color:#fca5a5;color:#ef4444;">Delete</button>
+            </div>
+          </div>
+          <div class="dash-address-card">
+            <h4>Office</h4>
+            <p>456 Market Street, Suite 200<br>Organic City, NY 10002</p>
+            <div class="dash-address-actions">
+              <button class="btn btn-outline" style="padding:6px 16px;font-size:0.8rem;">Edit</button>
+              <button class="btn btn-outline" style="padding:6px 16px;font-size:0.8rem;border-color:#fca5a5;color:#ef4444;">Delete</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:8px;"><i class="fas fa-plus"></i> Add New Address</button>
+      </div>
+
+      <!-- ===== PAYMENT METHODS ===== -->
+      <div class="dash-tab" id="tab-payments">
+        <div class="dash-header">
+          <h2>Payment Methods</h2>
+          <p>Your saved payment options.</p>
+        </div>
+        <div class="dash-payments">
+          <div class="dash-payment-card">
+            <div class="dash-payment-icon"><i class="fab fa-cc-visa"></i></div>
+            <div>
+              <h4>Visa ending in 4242</h4>
+              <p>Expires 08/2028</p>
+            </div>
+            <span class="dash-status delivered">Default</span>
+          </div>
+          <div class="dash-payment-card">
+            <div class="dash-payment-icon"><i class="fab fa-cc-mastercard"></i></div>
+            <div>
+              <h4>Mastercard ending in 8891</h4>
+              <p>Expires 12/2027</p>
+            </div>
+          </div>
+          <div class="dash-payment-card">
+            <div class="dash-payment-icon"><i class="fab fa-paypal"></i></div>
+            <div>
+              <h4>PayPal</h4>
+              <p>sarah.j@email.com</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:8px;"><i class="fas fa-plus"></i> Add Payment Method</button>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="dash-tab" id="tab-settings">
+        <div class="dash-header">
+          <h2>Account Settings</h2>
+          <p>Update your personal information and preferences.</p>
+        </div>
+        <div class="dash-settings-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" value="Sarah">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" value="Johnson">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" value="sarah.j@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" value="+1 (555) 987-6543">
+          </div>
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const userData = JSON.parse(sessionStorage.getItem('stackly_user'));
+    if (userData) {
+      document.getElementById('dashUserName').textContent = userData.name;
+      document.getElementById('dashUserEmail').textContent = userData.email;
+      const welcomeEl = document.getElementById('welcomeMsg');
+      if (welcomeEl) welcomeEl.textContent = 'Welcome back, ' + userData.name.split(' ')[0] + '!';
+    }
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
